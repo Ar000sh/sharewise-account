@@ -1,0 +1,18 @@
+# Moving the account module into this repository
+
+The full guide with the reasons: `../sharewise/docs/moving/README.md`. This is the checklist for **account**.
+
+- [ ] Set up once: both repositories side by side, `git config core.hooksPath .githooks`, `docker compose up -d db keycloak rabbitmq` in `sharewise`.
+- [ ] The messages of this service agreed in `../sharewise/docs/specs/2026-12-20-microservices-tooling/messages.md` with the services on the other side.
+  - publishes: nothing
+  - consumes: nothing; it answers the page through the gateway only (`/me`, names for ids, user lookup)
+- [ ] The module's packages copied from `../sharewise/backend/src/main/java/de/hsh/favs/sharewise/account/` into `src/main/java/de/hsh/favs/sharewise/account/`, the tests likewise, what it uses from `shared` copied in.
+- [ ] Its migrations from `../sharewise/backend/src/main/resources/db/migration/account/` into `src/main/resources/db/migration/` (after `V1`, numbers kept).
+- [ ] Every call across the module border replaced (a command and reply, a read copy, or the page asking through the gateway); every event for others sent with `Outbox`; every listener for others' events a `MessageHandler`, its type under `sharewise.messaging.consumes`.
+- [ ] `openapi.yaml` for the paths this service serves, in its own commit.
+- [ ] The ping example removed (`PingService`, `PingHandler`, `PingRoundTripTest`, `account.pinged`).
+- [ ] `./mvnw verify` green, pull request, merged.
+- [ ] In `sharewise`, one pull request: the modulith side, the module deleted from `backend/`, the tag in `deploy/app/services.env`, the compose entries, the gateway route; the e2e run green.
+- [ ] After that merge: the `production-reset` workflow (app data reset, logins kept).
+
+account sends and receives no messages (architecture design, section 2). Keep the library until the module is in, then remove the dependency, the `sharewise.messaging` settings and the `V1__outbox_and_processed_messages.sql` migration, or keep them unused: your call, written in your pull request.

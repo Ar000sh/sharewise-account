@@ -1,0 +1,43 @@
+server:
+  # One fixed port per service everywhere (local, CI, production), so the services run next to each other and the
+  # modulith (8080): account 8081, group 8082, expense 8083, settlement 8084, notification 8085.
+  port: 8081
+
+spring:
+  application:
+    name: sharewise-account
+  datasource:
+    # The service's own database; never another service's (database per service). Tests use a container.
+    url: jdbc:postgresql://localhost:5432/sharewise_account
+    username: sharewise_account
+    password: sharewise_account
+  rabbitmq:
+    # The local broker from docker-compose.yml of the sharewise repository. Tests use a container.
+    host: localhost
+    port: 5672
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # The sharewise realm of the local Keycloak. The signing keys are fetched on the first token.
+          issuer-uri: http://localhost:8180/realms/sharewise
+  jpa:
+    hibernate:
+      # the schema comes from Flyway only (conventions 01, section 6)
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    # db/migration holds the library's tables (V1) and the module's own migrations after it.
+    locations: classpath:db/migration
+
+sharewise:
+  messaging:
+    service: account
+    consumes:
+      - account.pinged
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Push gate: what main must always be. All tests (Docker must run), the formatter, the layer rules.
+# Never skip it with --no-verify; CI runs the same and is required for every pull request.
+docker info > /dev/null 2>&1 || { echo "push gate: Docker is not running; the tests need it"; exit 1; }
+./mvnw -q verify || { echo "push gate: ./mvnw verify failed"; exit 1; }

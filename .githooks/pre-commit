@@ -1,0 +1,6 @@
+#!/bin/sh
+# Commit gate: staged Java must be formatted. Enable once per clone: git config core.hooksPath .githooks
+# Never skip it with --no-verify; if it is wrong, change it in a pull request.
+if git diff --cached --name-only | grep -qE '\.java$|pom\.xml$'; then
+	./mvnw -q spring-javaformat:validate || { echo "commit gate: run ./mvnw spring-javaformat:apply"; exit 1; }
+fi

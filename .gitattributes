@@ -1,0 +1,4 @@
+# Scripts that run on Linux (CI, the image build, the hooks) keep LF endings, also when checked out on Windows.
+mvnw text eol=lf
+*.sh text eol=lf
+.githooks/* text eol=lf
