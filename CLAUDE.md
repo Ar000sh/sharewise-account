@@ -17,11 +17,11 @@ account sends and receives no messages (architecture design, section 2). Keep th
 ## Read first
 1. `../sharewise/docs/moving/README.md`: how a module moves into its service, the rules, the traps. This repository's checklist: `docs/MOVING.md`.
 2. `../sharewise/docs/specs/2026-12-06-microservices-architecture/design.md`: the target (sections 2 to 6 for this service).
-3. `../sharewise/docs/specs/2026-12-20-microservices-tooling/messages.md`: the messages and their fields. A change there is a pull request in `sharewise`, agreed with the other side first.
+3. `../sharewise/docs/specs/2026-12-20-microservices-tooling/messages.md`: the messages and their fields, agreed on 21.12, the one contract for senders and receivers. A change there is a pull request in `sharewise`, agreed with the other side first.
 
 ## Sources of truth, in this order (as in `sharewise`)
 1. The domain diagram `../sharewise/docs/domain/ShareWise_Domain_Model.drawio` decides the names.
-2. This service's `openapi.yaml` (once the module is in) decides its HTTP interface; it changes first, in its own commit.
+2. `../sharewise/docs/api/openapi.yaml` decides the HTTP interface of every service: it is the gateway's contract (decided 21.12). A change to this service's paths is a pull request there first, in its own commit, before this repository implements it. There is no `openapi.yaml` in this repository.
 3. `../sharewise/docs/conventions/` decides everything else (layers, naming, tests, code style). There is no copy here; a rule changes there.
 4. Business rules R1 to R18, L1 to L6: `../sharewise/docs/domain/ShareWise_Requirements.md`. Code and Javadoc cite them: `(R4)`.
 
