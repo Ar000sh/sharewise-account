@@ -11,10 +11,6 @@ spring:
     url: jdbc:postgresql://localhost:5432/sharewise_account
     username: sharewise_account
     password: sharewise_account
-  rabbitmq:
-    # The local broker from docker-compose.yml of the sharewise repository. Tests use a container.
-    host: localhost
-    port: 5672
   security:
     oauth2:
       resourceserver:
@@ -27,14 +23,8 @@ spring:
       ddl-auto: validate
     open-in-view: false
   flyway:
-    # db/migration holds the library's tables (V1) and the module's own migrations after it.
+    # db/migration holds the clean baseline schema of the account service (V101).
     locations: classpath:db/migration
-
-sharewise:
-  messaging:
-    service: account
-    consumes:
-      - account.pinged
 
 management:
   endpoints:
