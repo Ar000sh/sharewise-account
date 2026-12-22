@@ -1,7 +1,6 @@
 # Service image. Build from this folder: docker build -t sharewise-account .
-# The image holds no environment-specific values: the database, the broker and the identity provider come from
+# The image holds no environment-specific values: the database and the identity provider come from
 # environment variables at start (SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME, SPRING_DATASOURCE_PASSWORD,
-# SPRING_RABBITMQ_HOST, SPRING_RABBITMQ_USERNAME, SPRING_RABBITMQ_PASSWORD,
 # SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI); without them the defaults of application.yml apply.
 
 FROM eclipse-temurin:21-jdk AS build

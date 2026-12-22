@@ -8,7 +8,7 @@
 		<version>4.1.2</version>
 		<relativePath/>
 	</parent>
-		<groupId>de.hsh.favs</groupId>
+	<groupId>de.hsh.favs</groupId>
 	<artifactId>sharewise-account</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>sharewise-account</name>
@@ -16,23 +16,8 @@
 	<properties>
 		<java.version>21</java.version>
 		<spring-javaformat.version>0.0.48</spring-javaformat.version>
-		<!-- The messaging library, released from the sharewise repository through JitPack (messaging/README.md there).
-		     A new release is a new tag there; change the version here in its own pull request. -->
-		<sharewise-messaging.version>messaging-v0.1.0</sharewise-messaging.version>
 	</properties>
-	<repositories>
-		<repository>
-			<id>jitpack.io</id>
-			<url>https://jitpack.io</url>
-		</repository>
-	</repositories>
 	<dependencies>
-		<dependency>
-			<!-- JitPack names the library after the repository (messaging/README.md) -->
-			<groupId>com.github.Ar000sh</groupId>
-			<artifactId>sharewise</artifactId>
-			<version>${sharewise-messaging.version}</version>
-		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-actuator</artifactId>
@@ -40,6 +25,10 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -70,6 +59,11 @@
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-testcontainers</artifactId>
 			<scope>test</scope>
 		</dependency>
@@ -81,16 +75,6 @@
 		<dependency>
 			<groupId>org.testcontainers</groupId>
 			<artifactId>testcontainers-postgresql</artifactId>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.testcontainers</groupId>
-			<artifactId>testcontainers-rabbitmq</artifactId>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.awaitility</groupId>
-			<artifactId>awaitility</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>

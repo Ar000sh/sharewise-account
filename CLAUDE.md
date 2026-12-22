@@ -12,7 +12,7 @@ The **account** service of ShareWise. It is one of five services the modulith in
 | Port | 8081 (fixed: local, CI, production) |
 | Database | `sharewise_account`, its own; no other service reads it |
 
-account sends and receives no messages (architecture design, section 2). Keep the library until the module is in, then remove the dependency, the `sharewise.messaging` settings and the `V1__outbox_and_processed_messages.sql` migration, or keep them unused: your call, written in your pull request.
+account sends and receives no messages (architecture design, section 2). The `sharewise-messaging` dependency, RabbitMQ settings, `V1__outbox_and_processed_messages.sql` and the template ping example were removed, and the schema starts from a clean `V101__accounts.sql` baseline (the modulith's `V105` references `event_publication` and other modules' tables). Only `GET /me` creates an account; `JwtCallerConverter` parses token claims without touching the database, so `GET /users` and `GET /users/lookup` stay strictly read-only.
 
 ## Read first
 1. `../sharewise/docs/moving/README.md`: how a module moves into its service, the rules, the traps. This repository's checklist: `docs/MOVING.md`.
