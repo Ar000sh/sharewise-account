@@ -12,7 +12,11 @@ The full guide with the reasons: `../sharewise/docs/moving/README.md`. This is t
 - [ ] A change to this service's HTTP paths (e.g. 202 instead of 201): a pull request to `../sharewise/docs/api/openapi.yaml` first, the gateway's contract for all services.
 - [ ] The ping example removed (`PingService`, `PingHandler`, `PingRoundTripTest`, `account.pinged`).
 - [ ] `./mvnw verify` green, pull request, merged.
-- [ ] In `sharewise`, one pull request: the modulith side, the module deleted from `backend/`, the tag in `deploy/app/services.env`, the compose entries, the gateway route; the e2e run green.
+- [ ] In `sharewise`, one pull request: the modulith side, the module deleted from `backend/` **except its migrations** (without them the modulith does not start on production's database) and the `api` types others still listen to (move guide, step 7), the tag in `deploy/services/services.env`, the compose entries, the gateway route; the e2e run green.
 - [ ] After that merge: the `production-reset` workflow (app data reset, logins kept).
 
 account sends and receives no messages (architecture design, section 2). Keep the library until the module is in, then remove the dependency, the `sharewise.messaging` settings and the `V1__outbox_and_processed_messages.sql` migration, or keep them unused: your call, written in your pull request.
+
+## Still missing (22.12)
+
+- `GET /users?ids=` exists since the move of notification. The lookup for the invite form (`GET /users/lookup`, architecture design, section 3) is not in `openapi.yaml` yet: contract first, agreed with group, whose invitation then takes the user id.

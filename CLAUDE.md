@@ -30,7 +30,7 @@ account sends and receives no messages (architecture design, section 2). Keep th
 - **Messages only through the library** (`messaging/` in `sharewise`): send with `Outbox` inside the transaction of the data, receive with one `MessageHandler` per type and version in `application`. Never read another service's database.
 - **Gates are not optional.** `git config core.hooksPath .githooks` once per clone; never use `--no-verify`.
 - **Branches** `feature/`, `fix/`, `refactor/`, `chore/`; `main` only by pull request with a green `verify` check, merged with a merge commit. Commits `<type>(<scope>): <subject>`, one concern each, trailer `Co-Authored-By: Claude <model> <noreply@anthropic.com>` naming the model.
-- **A release** of this service is a pull request in `sharewise` that changes its tag in `deploy/app/services.env`; the e2e run there must stay green.
+- **A release** of this service is a pull request in `sharewise` that changes its tag in `deploy/services/services.env`; the e2e run there must stay green.
 - **Keep line endings** (the edit tools, not `sed -i`).
 
 ## Commands
